@@ -273,11 +273,7 @@ async function runSecret(
     }
 
     case "set": {
-      requireArguments(
-        rest,
-        2,
-        "memphis-settings secret set SERVICE ITEM",
-      );
+      requireArguments(rest, 2, "memphis-settings secret set SERVICE ITEM");
 
       if (rest.length > 2) {
         throw new Error(
@@ -300,7 +296,7 @@ async function runSecret(
       writeError(`Credential stored: ${service}/${item}`);
       return;
     }
-    
+
     case "delete": {
       requireArguments(rest, 2, "memphis-settings secret delete SERVICE ITEM");
 
