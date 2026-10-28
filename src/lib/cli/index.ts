@@ -1,5 +1,5 @@
-import { createInterface } from "node:readline/promises";
 import process from "node:process";
+import { password } from "@inquirer/prompts";
 
 import { MemphisConfig } from "../memphis-config/index.ts";
 import { MemphisEnv } from "../memphis-env/index.ts";
@@ -273,7 +273,11 @@ async function runSecret(
     }
 
     case "set": {
-      requireArguments(rest, 2, "memphis-settings secret set SERVICE ITEM");
+      requireArguments(
+        rest,
+        2,
+        "memphis-settings secret set SERVICE ITEM",
+      );
 
       if (rest.length > 2) {
         throw new Error(
@@ -286,25 +290,17 @@ async function runSecret(
       }
 
       const [service, item] = rest;
-      const prompt = createInterface({
-        input: process.stdin,
-        output: process.stderr,
+
+      const value = await password({
+        message: `Secret value for ${service}/${item}`,
+        mask: "*",
       });
 
-      try {
-        const value = await prompt.question(
-          `Secret value for ${service}/${item}: `,
-        );
-
-        secret.setValue(service, item, value);
-        writeError(`Credential stored: ${service}/${item}`);
-      } finally {
-        prompt.close();
-      }
-
+      secret.setValue(service, item, value);
+      writeError(`Credential stored: ${service}/${item}`);
       return;
     }
-
+    
     case "delete": {
       requireArguments(rest, 2, "memphis-settings secret delete SERVICE ITEM");
 

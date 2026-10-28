@@ -1,6 +1,6 @@
 {
   "name": "memphis-settings",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "Manage encrypted secrets, plaintext configs, and .env settings locally.",
   "license": "ISC",
   "type": "module",
@@ -52,5 +52,8 @@
     "prettier": "^3.9.9",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.7.5"
   }
 }

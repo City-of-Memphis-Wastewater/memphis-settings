@@ -6,6 +6,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.9] – 2026-10-27
+
+### Changed:
+
+- CLI improved by usijg inquirer prompts to hide get inputs for secrets.
+
+---
+
 ## [0.0.8] – 2026-10-15
 
 ### Added:
