@@ -6,6 +6,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.10] – 2026-11-10
+
+### Changed:
+
+- resolveMemphisAppDir() function, exported in top level index.
+
+---
+
 ## [0.0.9] – 2026-10-27
 
 ### Changed:

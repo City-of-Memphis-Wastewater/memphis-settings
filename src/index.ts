@@ -24,6 +24,7 @@ export type {
 } from "./lib/memphis-secret/types.ts";
 
 export {
+  resolveMemphisAppDir,
   bootstrapMemphisConfig,
   bootstrapMemphisEnv,
   bootstrapMemphisSecret,
