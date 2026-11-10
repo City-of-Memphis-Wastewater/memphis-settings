@@ -26,16 +26,20 @@ MemphisConfig(app-dir='~/.myapp')
 references a file nested at '~/.myapp/.memphis-secret/vault.db'.
 */
 
-export function bootstrapMemphisConfig(appName: string): MemphisConfig {
-  const appDir = path.join(os.homedir(), `.${appName}`);
+export function resolveMemphisAppDir(appName: string): string {
+  return path.join(os.homedir(), `.${appName}`);
+}
 
-  return new MemphisConfig({ appDir });
+export function bootstrapMemphisConfig(appName: string): MemphisConfig {
+  return new MemphisConfig({
+    appDir: resolveMemphisAppDir(appName),
+  });
 }
 
 export function bootstrapMemphisSecret(appName: string): MemphisSecret {
-  const appDir = path.join(os.homedir(), `.${appName}`);
-
-  return new MemphisSecret({ appDir });
+  return new MemphisSecret({
+    appDir: resolveMemphisAppDir(appName),
+  });
 }
 
 /* The standard approach is for .env to be in root.
