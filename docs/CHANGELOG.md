@@ -6,6 +6,14 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [0.0.11] – 2026-12-08
+
+### Changed:
+
+- Update README.md to reflect .value() usage
+
+---
+
 ## [0.0.10] – 2026-11-10
 
 ### Changed:
