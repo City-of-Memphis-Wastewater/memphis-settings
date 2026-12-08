@@ -28,7 +28,7 @@ secret.setValue("eds", "username", "test");
 secret.setValue("eds", "password", "secret");
 
 // Get
-const username = secret.getValue("eds", "username");
+const username = secret.value("eds", "username");
 
 // List
 const credentials = secret.list();
@@ -49,7 +49,7 @@ config.setValue("eds", "host", "192.168.1.10");
 config.setValue("eds", "port", 43080);
 
 // Get
-const host = config.getValue("eds", "host");
+const host = config.value("eds", "host");
 
 // List
 const values = config.list();
@@ -69,7 +69,7 @@ env.setValue("EDS_HOST", "192.168.1.10");
 env.setValue("EDS_PORT", "43080");
 
 // Get
-const host = env.getValue("EDS_HOST");
+const host = env.value("EDS_HOST");
 
 // List
 const values = env.list();
